@@ -49,6 +49,7 @@ public class VoidClient implements ClientModInitializer {
 
                 CombatModules.clearHistory();
                 return;
+                HistoryHud.initialize();
             }
 
             if (client.currentScreen != null) {
