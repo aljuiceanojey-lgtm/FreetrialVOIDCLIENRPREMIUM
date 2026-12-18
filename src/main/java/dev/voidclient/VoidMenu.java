@@ -316,3 +316,156 @@ public class VoidMenu extends Screen {
         );
 
         //
+        // Outer gravitational glow
+        for (int r = radius + 65; r > radius; r -= 3) {
+
+            int opacity = Math.max(
+                2,
+                40 - (r - radius) / 2
+            );
+
+            drawCircle(
+                context,
+                cx,
+                cy,
+                r,
+                (opacity << 24) | 0x6E22D4
+            );
+        }
+
+        // Rotating accretion disk
+        for (int i = 0; i < 650; i++) {
+
+            double angle =
+                i * 0.137 + time * 0.45;
+
+            double distance =
+                radius + 12
+                + 22 * Math.sin(i * 4.72);
+
+            double px =
+                Math.cos(angle) * distance * 1.65;
+
+            double py =
+                Math.sin(angle) * distance * 0.39;
+
+            double tilt = -0.25;
+
+            int x = cx + (int) (
+                px * Math.cos(tilt)
+                - py * Math.sin(tilt)
+            );
+
+            int y = cy + (int) (
+                px * Math.sin(tilt)
+                + py * Math.cos(tilt)
+            );
+
+            int color;
+
+            if (i % 5 == 0) {
+                color = 0xFFE8BCFF;
+            } else if (i % 3 == 0) {
+                color = 0xFFAB5CFF;
+            } else {
+                color = 0xCC6825E7;
+            }
+
+            context.fill(
+                x,
+                y,
+                x + 2,
+                y + 2,
+                color
+            );
+        }
+
+        // Photon ring
+        drawCircle(
+            context,
+            cx,
+            cy,
+            radius + 4,
+            0xFF7834E8
+        );
+
+        drawCircle(
+            context,
+            cx,
+            cy,
+            radius + 2,
+            0xFFDFADFF
+        );
+
+        // Event horizon
+        drawCircle(
+            context,
+            cx,
+            cy,
+            radius,
+            0xFF010103
+        );
+
+        // Front half of accretion disk
+        for (int i = 0; i < 350; i++) {
+
+            double angle =
+                (i / 350.0) * Math.PI;
+
+            double distance =
+                radius + 15
+                + 5 * Math.sin(i + time * 3);
+
+            double px =
+                Math.cos(angle) * distance * 1.65;
+
+            double py =
+                Math.sin(angle) * distance * 0.39;
+
+            int x = cx + (int) (
+                px * 0.969 + py * 0.247
+            );
+
+            int y = cy + (int) (
+                -px * 0.247 + py * 0.969
+            );
+
+            context.fill(
+                x,
+                y,
+                x + 2,
+                y + 1,
+                0xCCCD8AFF
+            );
+        }
+    }
+
+    private void drawCircle(
+        DrawContext context,
+        int cx,
+        int cy,
+        int radius,
+        int color
+    ) {
+
+        for (int y = -radius; y <= radius; y++) {
+
+            int dx = (int) Math.sqrt(
+                radius * radius - y * y
+            );
+
+            context.fill(
+                cx - dx,
+                cy + y,
+                cx + dx + 1,
+                cy + y + 1,
+                color
+            );
+        }
+    }
+
+    @Override
+    public boolean shouldPause() {
+        return false;
+    }
+}
